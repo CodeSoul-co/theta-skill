@@ -2,7 +2,7 @@
 
 [English](README.md) | **中文**
 
-这是 THETA workflow skill 的独立公开仓库。主 THETA 仓库中也保留同一份 skill，路径为 `skills/theta-workflow/`。
+这是 THETA workflow skill 的独立公开仓库。主 [CodeSoul-co/THETA](https://github.com/CodeSoul-co/THETA) 仓库中也保留同一份 skill，路径为 `skills/theta-workflow/`。
 
 ## 功能
 
@@ -84,7 +84,7 @@ python theta-workflow/scripts/inspect_theta_env.py \
 
 ## 和 THETA 主仓库同步
 
-这个独立仓库镜像主 THETA 仓库中的 skill。
+这个独立仓库镜像主 [CodeSoul-co/THETA](https://github.com/CodeSoul-co/THETA) 仓库中的 skill。THETA 主仓库 README 也会反向链接到这个独立 skill 仓库。
 
 从 THETA checkout 拉取最新 skill：
 

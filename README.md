@@ -4,7 +4,7 @@
 
 Portable agent workflow skill for running safe THETA topic-modeling workflows.
 
-This repository publishes the standalone copy of the THETA workflow skill. The same skill is also mirrored inside the main THETA repository at `skills/theta-workflow/`.
+This repository publishes the standalone copy of the THETA workflow skill. The same skill is also mirrored inside the main [CodeSoul-co/THETA](https://github.com/CodeSoul-co/THETA) repository at `skills/theta-workflow/`.
 
 ## What It Does
 
@@ -86,7 +86,7 @@ The helper never writes files, installs dependencies, calls APIs, starts trainin
 
 ## Sync With THETA
 
-This standalone repository mirrors the skill stored in the main THETA repository.
+This standalone repository mirrors the skill stored in the main [CodeSoul-co/THETA](https://github.com/CodeSoul-co/THETA) repository. The THETA README also links back to this standalone skill repository.
 
 Pull the latest skill from a THETA checkout:
 
