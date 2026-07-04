@@ -60,7 +60,63 @@ theta-workflow/SKILL.md
 
 如果你的 runtime 支持命名 skill 调用，也可以使用 `$theta-workflow`。
 
-## 可选 Codex 兼容安装
+## Skill 使用方式
+
+### OpenClaw
+
+OpenClaw 会从 workspace `skills/`、workspace `.agents/skills/`、个人 `~/.agents/skills/`、托管 `~/.openclaw/skills/` 等 skill root 发现技能。OpenClaw 的本地 CLI 安装要求源目录本身包含 `SKILL.md`，所以要安装 `theta-workflow/` 子目录，而不是仓库根目录。
+
+workspace 安装：
+
+```bash
+git clone https://github.com/CodeSoul-co/theta-skill.git
+cd theta-skill
+openclaw skills install ./theta-workflow --as theta-workflow
+openclaw skills list
+```
+
+全局安装：
+
+```bash
+git clone https://github.com/CodeSoul-co/theta-skill.git
+cd theta-skill
+openclaw skills install ./theta-workflow --as theta-workflow --global
+openclaw skills info theta-workflow
+```
+
+示例提示词：
+
+```text
+Use theta-workflow to help me run THETA topic modeling on a policy-text dataset.
+```
+
+### Codex
+
+Codex 可以从仓库级或用户级 skill 目录加载 skill。项目内使用时，复制到 `.agents/skills/`；用户全局使用时，复制到 `~/.agents/skills/`。
+
+项目安装：
+
+```bash
+git clone https://github.com/CodeSoul-co/theta-skill.git
+mkdir -p .agents/skills
+cp -R theta-skill/theta-workflow .agents/skills/theta-workflow
+```
+
+用户安装：
+
+```bash
+git clone https://github.com/CodeSoul-co/theta-skill.git
+mkdir -p ~/.agents/skills
+cp -R theta-skill/theta-workflow ~/.agents/skills/theta-workflow
+```
+
+可以显式 mention 这个 skill，也可以让 Codex 根据 `SKILL.md` 的 description 自动选择：
+
+```text
+Use $theta-workflow to help me run THETA topic modeling on a policy-text dataset.
+```
+
+仍然使用 `$CODEX_HOME/skills` 的 Codex 兼容 runtime 也可以这样安装：
 
 ```bash
 mkdir -p "${CODEX_HOME:-$HOME/.codex}/skills"
@@ -68,6 +124,41 @@ cp -R theta-workflow "${CODEX_HOME:-$HOME/.codex}/skills/theta-workflow"
 ```
 
 如果 runtime 会缓存 skill 列表，安装后需要重启或重新加载。
+
+### Claude Code
+
+Claude Code 可以把 skill 安装到个人目录 `~/.claude/skills/`，也可以安装到项目目录 `.claude/skills/`。Claude Code 使用目录名作为 slash command，所以目录名保持 `theta-workflow`。
+
+个人安装：
+
+```bash
+git clone https://github.com/CodeSoul-co/theta-skill.git
+mkdir -p ~/.claude/skills
+cp -R theta-skill/theta-workflow ~/.claude/skills/theta-workflow
+```
+
+项目安装：
+
+```bash
+git clone https://github.com/CodeSoul-co/theta-skill.git
+mkdir -p .claude/skills
+cp -R theta-skill/theta-workflow .claude/skills/theta-workflow
+```
+
+直接调用：
+
+```text
+/theta-workflow Help me run THETA topic modeling on a policy-text dataset.
+```
+
+当用户请求匹配 `SKILL.md` 的 description 时，Claude 也可以自动加载这个 skill。
+
+## 平台参考
+
+- OpenClaw Skills: <https://docs.openclaw.ai/tools/skills>
+- OpenClaw skills CLI: <https://docs.openclaw.ai/cli/skills>
+- Codex Agent Skills: <https://developers.openai.com/codex/skills>
+- Claude Code Skills: <https://code.claude.com/docs/en/skills>
 
 ## 只读预检
 

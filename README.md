@@ -62,7 +62,63 @@ Use the THETA Workflow skill in theta-workflow to help me run THETA topic modeli
 
 If your runtime supports named skill invocation, `$theta-workflow` can be used as the skill name.
 
-## Optional Codex-Compatible Installation
+## Skill Usage
+
+### OpenClaw
+
+OpenClaw skills are discovered from skill roots such as workspace `skills/`, workspace `.agents/skills/`, personal `~/.agents/skills/`, and managed `~/.openclaw/skills/`. OpenClaw's CLI local install expects the source directory itself to contain `SKILL.md`, so install the `theta-workflow/` subdirectory rather than the repository root.
+
+Workspace install:
+
+```bash
+git clone https://github.com/CodeSoul-co/theta-skill.git
+cd theta-skill
+openclaw skills install ./theta-workflow --as theta-workflow
+openclaw skills list
+```
+
+Global install:
+
+```bash
+git clone https://github.com/CodeSoul-co/theta-skill.git
+cd theta-skill
+openclaw skills install ./theta-workflow --as theta-workflow --global
+openclaw skills info theta-workflow
+```
+
+Example prompt:
+
+```text
+Use theta-workflow to help me run THETA topic modeling on a policy-text dataset.
+```
+
+### Codex
+
+Codex can load skills from repository or user skill folders. For a project-specific install, copy the skill into `.agents/skills/`; for a user-wide install, copy it into `~/.agents/skills/`.
+
+Project install:
+
+```bash
+git clone https://github.com/CodeSoul-co/theta-skill.git
+mkdir -p .agents/skills
+cp -R theta-skill/theta-workflow .agents/skills/theta-workflow
+```
+
+User install:
+
+```bash
+git clone https://github.com/CodeSoul-co/theta-skill.git
+mkdir -p ~/.agents/skills
+cp -R theta-skill/theta-workflow ~/.agents/skills/theta-workflow
+```
+
+Invoke explicitly with a skill mention, or let Codex select it when the prompt matches the `SKILL.md` description:
+
+```text
+Use $theta-workflow to help me run THETA topic modeling on a policy-text dataset.
+```
+
+Codex-compatible runtimes that still use `$CODEX_HOME/skills` can also install with:
 
 ```bash
 mkdir -p "${CODEX_HOME:-$HOME/.codex}/skills"
@@ -70,6 +126,41 @@ cp -R theta-workflow "${CODEX_HOME:-$HOME/.codex}/skills/theta-workflow"
 ```
 
 Restart or reload the runtime if it caches available skills.
+
+### Claude Code
+
+Claude Code skills can be installed globally under `~/.claude/skills/` or per project under `.claude/skills/`. Claude Code uses the directory name as the slash command, so keep the folder name `theta-workflow`.
+
+Personal install:
+
+```bash
+git clone https://github.com/CodeSoul-co/theta-skill.git
+mkdir -p ~/.claude/skills
+cp -R theta-skill/theta-workflow ~/.claude/skills/theta-workflow
+```
+
+Project install:
+
+```bash
+git clone https://github.com/CodeSoul-co/theta-skill.git
+mkdir -p .claude/skills
+cp -R theta-skill/theta-workflow .claude/skills/theta-workflow
+```
+
+Invoke directly:
+
+```text
+/theta-workflow Help me run THETA topic modeling on a policy-text dataset.
+```
+
+Claude can also load the skill automatically when the user request matches its description.
+
+## Platform References
+
+- OpenClaw Skills: <https://docs.openclaw.ai/tools/skills>
+- OpenClaw skills CLI: <https://docs.openclaw.ai/cli/skills>
+- Codex Agent Skills: <https://developers.openai.com/codex/skills>
+- Claude Code Skills: <https://code.claude.com/docs/en/skills>
 
 ## Read-Only Preflight
 
