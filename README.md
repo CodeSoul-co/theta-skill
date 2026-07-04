@@ -2,7 +2,6 @@
 
 ![License](https://img.shields.io/github/license/CodeSoul-co/theta-skill)
 ![Stars](https://img.shields.io/github/stars/CodeSoul-co/theta-skill)
-![Release](https://img.shields.io/github/v/release/CodeSoul-co/theta-skill)
 ![Python](https://img.shields.io/badge/python-3.10%2B-blue)
 
 **English** | [中文](README_zh.md)
