@@ -1,5 +1,10 @@
 # THETA Agent Workflow Skill
 
+![License](https://img.shields.io/github/license/CodeSoul-co/theta-skill)
+![Stars](https://img.shields.io/github/stars/CodeSoul-co/theta-skill)
+![Release](https://img.shields.io/github/v/release/CodeSoul-co/theta-skill)
+![Python](https://img.shields.io/badge/python-3.10%2B-blue)
+
 [English](README.md) | **中文**
 
 这是 THETA workflow skill 的独立公开仓库。主 [CodeSoul-co/THETA](https://github.com/CodeSoul-co/THETA) 仓库中也保留同一份 skill，路径为 `skills/theta-workflow/`。
